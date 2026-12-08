@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="HYPERTROPHY PRO - treino, evolução e recomposição corporal">
+<link rel="manifest" href="manifest.webmanifest">
+<title>HYPERTROPHY PRO</title>
+<style>
+:root{--bg:#0b1220;--panel:#141f33;--panel2:#1b2a43;--blue:#3978f6;--cyan:#35d5e8;--green:#3dd598;--text:#edf4ff;--muted:#9fb0c7;--line:#2b3b55;--amber:#f5b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#101d33,#0b1220);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;justify-content:space-between;align-items:center}.brand h1{font-size:19px;letter-spacing:1.4px;margin:0;font-weight:900}.brand span{font-size:10px;color:var(--cyan);letter-spacing:2px}
+.pill{background:#153d40;color:#7af0cf;border:1px solid #23665c;border-radius:99px;padding:6px 10px;font-size:10px;font-weight:800}
+main{padding:16px;max-width:760px;margin:auto}.hero{background:linear-gradient(135deg,#1b3c75,#132642 65%,#102033);border:1px solid #2c528d;border-radius:20px;padding:18px;margin-bottom:16px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:28px solid #ffffff0b;border-radius:50%;right:-55px;top:-55px}
+.eyebrow{color:#8feeff;font-size:10px;font-weight:900;letter-spacing:2px}.hero h2{font-size:26px;line-height:1.08;margin:8px 0}.hero p{color:#d4e3f8;font-size:13px;margin:0;max-width:80%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{font-size:20px;display:block}.stat small,.muted{color:var(--muted);font-size:11px}
+.section-title{font-size:16px;font-weight:850;margin:22px 0 10px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.daychip{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 2px;text-align:center;font-size:10px;color:var(--muted);cursor:pointer}.daychip strong{display:block;color:var(--text);font-size:11px;margin-bottom:4px}.daychip.active{background:#17376c;border-color:var(--blue);color:white}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#101a2b;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.tab{border:0;background:none;color:var(--muted);font-size:10px;padding:5px 2px;cursor:pointer}.tab .ico{font-size:19px;display:block;margin-bottom:3px}.tab.active{color:var(--cyan);font-weight:800}
+button{font:inherit;cursor:pointer}.primary{border:0;background:var(--blue);color:white;border-radius:12px;padding:12px 15px;font-weight:800}.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 12px;font-weight:700}.exercise{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0}.exhead{display:flex;gap:11px;align-items:center}.art{width:66px;height:66px;flex:none;background:#0d192b;border:1px solid #253b5d;border-radius:12px;display:grid;place-items:center}.art svg{width:58px;height:58px}.exname{font-weight:800;font-size:13px}.meta{font-size:10px;color:var(--muted);margin-top:5px}.exactions{display:flex;gap:7px;margin-top:11px}.exactions button{flex:1}.logrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.field input,.field select{width:100%;background:#0d1829;border:1px solid var(--line);color:white;border-radius:9px;padding:10px;font-size:14px}
+.progressbar{height:8px;background:#26364d;border-radius:99px;overflow:hidden;margin:8px 0}.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.big{font-size:25px;font-weight:900}.note{background:#102b35;border:1px solid #20515b;color:#c8f5f2;padding:12px;border-radius:12px;font-size:12px;line-height:1.5}
+.timer{font-size:42px;font-weight:900;text-align:center;letter-spacing:2px;margin:12px}.timer-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+h3{font-size:14px;margin:0 0 8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.hidden{display:none!important}.small{font-size:10px;color:var(--muted);line-height:1.5}.tag{font-size:9px;color:var(--cyan);font-weight:800;letter-spacing:1px}
+</style>
+</head>
+<body>
+<header><div class="brand"><div><h1>HYPERTROPHY <span>PRO</span></h1><div class="muted">BODY RECOMPOSITION • INTERMEDIÁRIO</div></div><div class="pill">● SEU PLANO</div></div></header>
+<main id="app"></main>
+<nav class="tabs">
+<button class="tab active" data-tab="home"><span class="ico">⌂</span>Início</button>
+<button class="tab" data-tab="workout"><span class="ico">🏋</span>Treinos</button>
+<button class="tab" data-tab="progress"><span class="ico">↗</span>Evolução</button>
+<button class="tab" data-tab="nutrition"><span class="ico">◉</span>Nutrição</button>
+</nav>
+<script>
+const workouts=[
+{name:"PUSH A",focus:"Peito • ombros • tríceps",items:[
+["Supino reto com barra",3,"6–8","2–3 min","2","bench"],["Supino inclinado com halteres",3,"8–10","2 min","2","bench"],["Desenvolvimento máquina",2,"8–10","2 min","2","press"],["Elevação lateral",3,"12–15","60–90 s","1–2","raise"],["Tríceps corda",2,"10–12","60–90 s","1–2","triceps"]]},
+{name:"PULL A",focus:"Costas • deltoide posterior • bíceps",items:[
+["Puxada alta pronada",3,"8–10","2 min","2","pulldown"],["Remada apoiada no peito",3,"8–10","2 min","2","row"],["Remada baixa cabo",2,"10–12","90 s","2","row"],["Face pull",2,"12–15","60–90 s","1–2","face"],["Rosca direta",2,"8–12","60–90 s","1–2","curl"],["Rosca martelo",2,"10–12","60–90 s","1–2","curl"]]},
+{name:"LEGS A",focus:"Quadríceps • posteriores • panturrilhas",items:[
+["Agachamento ou hack",3,"6–10","2–3 min","2","squat"],["Leg press",3,"10–12","2 min","2","leg"],["Cadeira extensora",2,"12–15","60–90 s","1–2","leg"],["Mesa flexora",3,"10–12","90 s","1–2","curl"],["Panturrilha em pé",3,"10–15","60–90 s","1–2","calf"],["Pallof press",2,"10–12/lado","60 s","2","core"]]},
+{name:"PUSH B",focus:"Peito superior • ombros • tríceps",items:[
+["Chest press inclinado",3,"8–10","2 min","2","bench"],["Crucifixo no cabo",2,"12–15","60–90 s","1–2","fly"],["Desenvolvimento halteres",2,"8–10","2 min","2","press"],["Elevação lateral cabo",3,"12–15","60–90 s","1–2","raise"],["Tríceps francês cabo",2,"10–12","60–90 s","1–2","triceps"]]},
+{name:"PULL B",focus:"Costas • deltoide posterior • bíceps",items:[
+["Puxada neutra",3,"8–12","2 min","2","pulldown"],["Remada unilateral halter",3,"10–12/lado","90 s","2","row"],["Pullover cabo",2,"12–15","60–90 s","1–2","row"],["Crucifixo inverso máquina",2,"12–15","60–90 s","1–2","face"],["Rosca Scott",2,"10–12","60–90 s","1–2","curl"],["Prancha lateral",2,"20–40 s/lado","60 s","técnica","core"]]},
+{name:"LEGS B",focus:"Posterior • glúteos • panturrilhas",items:[
+["Terra romeno",3,"6–10","2–3 min","2","rdl"],["Hip thrust",3,"8–12","2 min","2","hip"],["Cadeira flexora",3,"10–12","90 s","1–2","curl"],["Afundo reverso",2,"8–10/perna","90 s","2","squat"],["Panturrilha sentada",3,"12–15","60–90 s","1–2","calf"],["Dead bug",2,"8–10/lado","60 s","técnica","core"]]}
+];
+const labels=["SEG","TER","QUA","QUI","SEX","SÁB","DOM"];
+let state={tab:"home",day:0,weight:95,height:184,age:42,waist:"",logs:{},checks:{},timer:90,interval:null,history:[]};
+try{const saved=JSON.parse(localStorage.getItem("hp_state")||"{}");state={...state,...saved,interval:null}}catch(e){}
+function save(){localStorage.setItem("hp_state",JSON.stringify({...state,interval:null}))}
+function svg(kind){let common='stroke="#35d5e8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';let shapes={
+bench:`<path ${common} d="M8 47h48M16 42h34M23 40V27m18 13V27m-18 0h18M14 20h38M18 16v8m30-8v8"/>`,
+squat:`<circle cx="31" cy="9" r="5" ${common}/><path ${common} d="M31 14v16l-12 9-3 12m15-21 13 9 4 12M31 18 17 27m14-9 14 9M9 18h44"/>`,
+pulldown:`<path ${common} d="M31 7v7m-14 3h28M31 14v20m-13 20h26M18 38l13-4 13 4M18 17l-5 14m31-14 5 14"/>`,
+row:`<path ${common} d="M31 9v15l-10 10-6 16m16-26 12 10 8 16M31 17 17 29m14-12 17 12M11 52h42"/>`,
+curl:`<circle cx="30" cy="9" r="5" ${common}/><path ${common} d="M30 14v22m0-14 14 10-7 9m-7-19-11 12m11 2-8 14m8-14 8 14M9 40h10"/>`,
+press:`<circle cx="30" cy="9" r="5" ${common}/><path ${common} d="M30 14v24m0-18-14-8m14 8 14-8M30 38 18 53m12-15 12 15M8 6h44"/>`,
+raise:`<circle cx="30" cy="9" r="5" ${common}/><path ${common} d="M30 14v25m0-17L12 10m18 12L48 10M30 39 18 54m12-15 12 15"/>`,
+rdl:`<circle cx="30" cy="10" r="5" ${common}/><path ${common} d="M30 15 39 31 24 42l-5 12m20-23 7 12 3 11M35 23 21 32m14-9 14 8M15 44h34"/>`,
+core:`<circle cx="30" cy="11" r="5" ${common}/><path ${common} d="M30 16 19 32l-8 14m19-30 15 16 8 14M18 32h26M9 49h46"/>`,
+leg:`<path ${common} d="M17 8h28v10H17zM22 18v20l-6 15m23-35v20l7 15M12 54h40"/>`,
+fly:`<circle cx="30" cy="9" r="5" ${common}/><path ${common} d="M30 14v26m0-17L8 10m22 13 22-13M30 40 17 54m13-14 13 14"/>`,
+face:`<circle cx="30" cy="12" r="5" ${common}/><path ${common} d="M30 17v22m0-15L12 18m18 6 18-6M30 39 18 54m12-15 12 15M8 16h44"/>`,
+triceps:`<circle cx="30" cy="9" r="5" ${common}/><path ${common} d="M30 14v24m0-18 13 10-8 12m-5-22-12 10m12 8-9 14m9-14 9 14"/>`,
+hip:`<path ${common} d="M10 43h42M16 38h30M20 38V20m24 18V20M20 20l10-8 14 8M30 12v-5"/>`,
+calf:`<circle cx="30" cy="9" r="5" ${common}/><path ${common} d="M30 14v18l-8 9-2 12m10-21 8 9 3 12M12 54h36"/>`
+};return `<svg viewBox="0 0 62 62" aria-hidden="true">${shapes[kind]||shapes.bench}</svg>`}
+function setTab(t){state.tab=t;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));render()}
+function render(){let a=document.getElementById("app");if(state.tab==="home")a.innerHTML=home();if(state.tab==="workout")a.innerHTML=workout();if(state.tab==="progress")a.innerHTML=progress();if(state.tab==="nutrition")a.innerHTML=nutrition();bind()}
+function home(){let done=Object.keys(state.checks).filter(k=>state.checks[k]).length;return `
+<div class="hero"><div class="eyebrow">SEU PROGRAMA • INTERMEDIÁRIO</div><h2>Construa músculo.<br>Reduza gordura.</h2><p>Treino inteligente, evolução mensurável e consistência.</p></div>
+<div class="stats"><div class="stat"><b>6 dias</b><small>Divisão PPL × 2</small></div><div class="stat"><b>8 sem.</b><small>Ciclo de controle</small></div><div class="stat"><b>1–3</b><small>RIR alvo</small></div></div>
+<div class="section-title">Sua semana</div><div class="week">${labels.map((d,i)=>`<button class="daychip ${state.day===i?'active':''}" data-day="${i}"><strong>${d}</strong>${i===6?'OFF':workouts[i].name}</button>`).join("")}</div>
+<div class="section-title">Treino de hoje</div><div class="card"><div class="tag">${workouts[Math.min(state.day,5)].name}</div><h3 style="margin-top:7px">${workouts[Math.min(state.day,5)].focus}</h3><p class="small">${workouts[Math.min(state.day,5)].items.length} exercícios • 60–80 min estimados</p><button class="primary" data-gotoworkout>ABRIR TREINO →</button></div>
+<div class="section-title">Seu painel</div><div class="grid2"><div class="card"><small class="muted">Peso cadastrado</small><div class="big">${state.weight} kg</div></div><div class="card"><small class="muted">Altura</small><div class="big">${state.height} cm</div></div></div>
+<div class="note" style="margin-top:12px">Foco: déficit calórico pequeno ou manutenção inicial, proteína adequada e progressão de cargas. Exercícios abdominais fortalecem o core, mas não queimam gordura localizada.</div>`}
+function workout(){let d=state.day;if(d===6)return `<div class="hero"><div class="eyebrow">RECUPERAÇÃO</div><h2>Dia de descanso</h2><p>Recupere-se, caminhe se desejar e prepare a próxima semana.</p></div><button class="primary" data-day="0">Começar semana</button>`;
+let w=workouts[d];return `<div class="row"><div><div class="tag">DIA ${d+1} • ${labels[d]}</div><h2 style="margin:5px 0">${w.name}</h2><div class="muted">${w.focus}</div></div><span class="pill">${w.items.length} exercícios</span></div>
+<div class="card" style="margin-top:12px"><div class="row"><div><div class="muted">Cronômetro de descanso</div><div class="timer" id="timer">${fmt(state.timer)}</div></div><div><button class="secondary" data-timer="60">60s</button><br><br><button class="secondary" data-timer="90">90s</button><br><br><button class="secondary" data-timer="120">120s</button></div></div><div class="timer-actions"><button class="primary" data-starttimer>INICIAR</button><button class="secondary" data-stoptimer>ZERAR</button></div></div>
+${w.items.map((ex,i)=>{let key=d+"-"+i,log=state.logs[key]||{};return `<div class="exercise"><div class="exhead"><div class="art">${svg(ex[5])}</div><div style="flex:1"><div class="exname">${i+1}. ${ex[0]}</div><div class="meta">${ex[1]} séries • ${ex[2]} reps • pausa ${ex[3]} • RIR ${ex[4]}</div></div><span class="pill">PPL</span></div><div class="logrow"><div class="field"><label>CARGA (kg)</label><input inputmode="decimal" type="number" step="0.5" placeholder="Ex.: 30" value="${log.load||''}" data-logload="${key}"></div><div class="field"><label>REPS REALIZADAS</label><input inputmode="numeric" type="text" placeholder="Ex.: 10/9/8" value="${log.reps||''}" data-logreps="${key}"></div></div><div class="exactions"><button class="secondary" data-done="${key}">${state.checks[key]?'✓ Concluído':'Marcar concluído'}</button><button class="secondary" data-timer="${parseInt(ex[3])||90}">Descansar</button></div></div>`}).join("")}
+<div class="note">Registre a carga e as repetições reais. Quando atingir o topo da faixa em todas as séries com técnica limpa, aumente pelo menor incremento disponível.</div>`}
+function progress(){let completed=Object.values(state.checks).filter(Boolean).length;let total=workouts.reduce((s,w)=>s+w.items.length,0);return `<div class="tag">PAINEL DE DESEMPENHO</div><h2>Evolução</h2><div class="stats"><div class="stat"><b>${completed}</b><small>Exercícios marcados</small></div><div class="stat"><b>${Math.round(completed/total*100)}%</b><small>Registros concluídos</small></div><div class="stat"><b>${state.history.length}</b><small>Check-ins</small></div></div><div class="card"><h3>Check-in corporal</h3><div class="logrow"><div class="field"><label>PESO ATUAL (kg)</label><input id="bodyweight" type="number" step=".1" value="${state.weight}"></div><div class="field"><label>CINTURA (cm)</label><input id="waist" type="number" step=".1" placeholder="Medida" value="${state.waist}"></div></div><button class="primary" style="width:100%;margin-top:10px" data-savecheckin>Salvar check-in</button></div><div class="section-title">Histórico</div>${state.history.length?state.history.slice().reverse().map(h=>`<div class="card" style="margin:7px 0"><div class="row"><b>${h.date}</b><span class="pill">${h.weight} kg</span></div><div class="small">Cintura: ${h.waist||'—'} cm</div></div>`).join(""):`<div class="card muted">Seus check-ins aparecerão aqui. Registre peso em condições semelhantes, preferencialmente pela manhã.</div>`}<div class="section-title">Boas métricas</div><div class="note">Observe a média semanal do peso, cintura, fotos padronizadas e desempenho. Peso estável com cintura diminuindo e força preservada pode indicar recomposição.</div>`}
+function nutrition(){let protein=Math.round(state.weight*1.8),kcal=Math.round((10*state.weight+6.25*state.height-5*state.age+5)*1.45);let target=Math.round(kcal*.93),fat=Math.round(state.weight*.8),carb=Math.max(0,Math.round((target-protein*4-fat*9)/4));return `<div class="tag">ESTRATÉGIA NUTRICIONAL</div><h2>Nutrição</h2><div class="note">Estimativas iniciais, não prescrição clínica. O gasto real varia com sexo, atividade diária e metabolismo. Ajuste pela evolução de 2–3 semanas.</div><div class="stats"><div class="stat"><b>${protein} g</b><small>Proteína/dia</small></div><div class="stat"><b>${target}</b><small>kcal estimadas*</small></div><div class="stat"><b>${carb} g</b><small>Carboidratos*</small></div></div><div class="card"><h3>Referências iniciais</h3><p class="small">Proteína: 1,6–2,2 g/kg/dia (estimativa exibida usa 1,8 g/kg).</p><p class="small">Gorduras: cerca de ${fat} g/dia como ponto de partida.</p><p class="small">Carboidratos: restante estimado das calorias.</p><p class="small">*Estimativa calórica baseada em uma fórmula genérica com fator de atividade aproximado e pequeno déficit. Como o sexo biológico e a atividade fora da academia não foram confirmados, trate o número como ponto de partida, não como meta definitiva.</p></div><div class="section-title">Hábitos-chave</div><div class="card"><p>✓ Inclua proteína em 3–5 refeições.</p><p>✓ Priorize frutas, verduras, legumes e feijões.</p><p>✓ Mantenha carboidratos para sustentar o treino.</p><p>✓ Hidrate-se e procure dormir 7–9 horas.</p><p>✓ Evite déficits agressivos que prejudiquem a força.</p></div><div class="small" style="margin-top:12px">Não há exercício que elimine gordura somente na barriga. A perda de gordura é sistêmica.</div>`}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function bind(){
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{state.day=Number(b.dataset.day);save();render()});
+let go=document.querySelector("[data-gotoworkout]");if(go)go.onclick=()=>setTab("workout");
+document.querySelectorAll("[data-logload]").forEach(x=>x.onchange=()=>{state.logs[x.dataset.logload]={...(state.logs[x.dataset.logload]||{}),load:x.value};save()});
+document.querySelectorAll("[data-logreps]").forEach(x=>x.onchange=()=>{state.logs[x.dataset.logreps]={...(state.logs[x.dataset.logreps]||{}),reps:x.value};save()});
+document.querySelectorAll("[data-done]").forEach(x=>x.onclick=()=>{state.checks[x.dataset.done]=!state.checks[x.dataset.done];save();render()});
+document.querySelectorAll("[data-timer]").forEach(x=>x.onclick=()=>{state.timer=Number(x.dataset.timer);updateTimer();save()});
+let st=document.querySelector("[data-starttimer]");if(st)st.onclick=()=>{if(state.interval)return;state.interval=setInterval(()=>{state.timer=Math.max(0,state.timer-1);updateTimer();if(state.timer===0){clearInterval(state.interval);state.interval=null;if(navigator.vibrate)navigator.vibrate([250,100,250]);}save()},1000)};
+let stop=document.querySelector("[data-stoptimer]");if(stop)stop.onclick=()=>{clearInterval(state.interval);state.interval=null;state.timer=90;updateTimer();save()};
+let sc=document.querySelector("[data-savecheckin]");if(sc)sc.onclick=()=>{let w=document.getElementById("bodyweight").value,wa=document.getElementById("waist").value;if(w)state.weight=Number(w);state.waist=wa;state.history.push({date:new Date().toLocaleDateString("pt-BR"),weight:state.weight,waist:wa});save();render()};
+}
+function updateTimer(){let el=document.getElementById("timer");if(el)el.textContent=fmt(state.timer)}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
